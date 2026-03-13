@@ -1,0 +1,3 @@
+Oct 13 14:32:01 ubuntu-server sshd[1234]: Accepted password for root
+Oct 13 14:35:10 ubuntu-server kernel: [12.3456] USB device connected
+Oct 13 14:40:05 ubuntu-server apache2: Invalid URL requested
