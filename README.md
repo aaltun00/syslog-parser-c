@@ -27,3 +27,51 @@ typedef struct LogNode {
     char message[512];    // Gerçekleşen olayın detaylı açıklaması
     struct LogNode* next; // Bir sonraki düğümü gösteren pointer
 } LogNode;
+```
+
+## ⚙️ Kurulum ve Çalıştırma
+
+Projeyi yerel ortamınızda derleyip test etmek için sisteminizde bir C derleyicisi (GCC vb.) kurulu olmalıdır.
+
+### 1. Repoyu Klonlayın
+```bash
+git clone https://github.com/KULLANICI_ADINIZ/syslog-parser-c.git
+cd syslog-parser-c
+```
+*(Not: Yukarıdaki linkte yer alan `KULLANICI_ADINIZ` kısmını kendi GitHub kullanıcı adınızla değiştirmeyi unutmayın.)*
+
+### 2. Kodu Derleyin
+Windows veya Linux terminalinde GCC kullanarak kaynak kodu derleyin:
+```bash
+gcc syslog_parser.c -o syslog_parser
+```
+
+### 3. Uygulamayı Çalıştırın
+```bash
+# Windows (PowerShell/CMD) için:
+.\syslog_parser.exe
+
+# Linux / macOS için:
+./syslog_parser
+```
+
+> ⚠️ **Önemli Not:** Programın çalışabilmesi için `.exe` veya derlenmiş dosya ile aynı dizinde, okuyabileceği örnek verileri barındıran bir `ornek_syslog.log` dosyası bulunmalıdır.
+
+## 📊 Örnek Girdi ve Çıktı
+
+**Girdi (`ornek_syslog.log`):**
+```text
+Oct 13 14:32:01 ubuntu-server sshd[1234]: Accepted password for root
+Oct 13 14:35:10 ubuntu-server kernel: [12.3456] USB device connected
+```
+
+**Konsol Çıktısı:**
+```text
+--- SISTEM GUNLUKLERI (SYSLOG) ---
+1. ZAMAN: Oct 13 14:32:01 | SUNUCU: ubuntu-server | SUREC: sshd[1234] | MESAJ: Accepted password for root
+2. ZAMAN: Oct 13 14:35:10 | SUNUCU: ubuntu-server | SUREC: kernel | MESAJ: [12.3456] USB device connected
+----------------------------------
+```
+
+## 👨‍💻 Geliştirici
+**Abdullah Altunkaynak** *Yazılım Mühendisliği Öğrencisi*
